@@ -21,7 +21,7 @@
       background: #2e3332;
       border-bottom: 1px solid var(--line);
     }
-   .brand { font-weight:800; font-size:22px; color:var(--brand); }
+   .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:22px; color:var(--brand); text-decoration:none; }
     nav { display:flex; gap:8px; margin-left:16px; margin-right:auto; }
 
     button { font:inherit; cursor:pointer; border:0; border-radius:8px; padding:9px 16px; background:none; color:inherit; }
@@ -118,8 +118,10 @@
 </head>
 <body>
 <header>
-  <img src="https://i.postimg.cc/MX84HR4Z/Main-Logo.png" width="32" height="38" alt="DesignEvo Logo">
-  <div class="brand">DesignEvo</div>
+  <a class="brand" href="index.html" aria-label="DesignEvo home">
+    <img src="https://i.postimg.cc/MX84HR4Z/Main-Logo.png" width="32" height="38" alt="">
+    <span aria-hidden="true">DesignEvo</span>
+  </a>
   <nav><button class="active">Templates</button><button>My Designs</button></nav>
   <button class="ghost"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 1h8l4 4v12H2z M10 1v4h4"/></svg>New Blank Canvas</button>
   <button class="primary">Sign up</button>
