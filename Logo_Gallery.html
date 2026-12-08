@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesignEvo - Logo Maker - Gallery</title>
+<style>
+  :root { --ink:#1f2140; --accent:#37ab99; --bg:#f4f3f8; --line:#e2e0ec; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+
+  body { font-family:system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+    header {
+      position: sticky;
+      z-index: 1000;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 68px;
+      padding: 0 24px;
+      background: #2e3332;
+      border-bottom: 1px solid var(--line);
+    }
+   .brand { font-weight:800; font-size:22px; color:var(--accent); }
+    nav { display:flex; gap:8px; margin-left:16px; margin-right:auto; }
+
+    button { font:inherit; cursor:pointer; border:0; border-radius:8px; padding:9px 16px; background:none; color:inherit; }
+    nav button,
+    header .ghost {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 28px;
+      background: oklch(96.634% 0.00681 295.075);
+      border: 1px solid #c9c6d8;
+      border-radius: 6px;
+    }
+    nav button {
+      color: #1f2140;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    nav button.active {
+      color: #1f2140;
+      font-weight: 600;
+    }
+    header button {
+      font-weight: 600;
+    }
+      .primary { background:var(--accent); color:#fff; }
+  
+  header .ghost { display:flex; align-items:center; gap:10px; padding:9px 28px; background:oklch(96.634% 0.00681 295.075); border:1px solid #c9c6d8; border-radius:6px; }
+  
+  .layout { display:grid; grid-template-columns:250px 1fr; min-height:calc(100vh - 68px); }
+  
+  aside { background:#fff; border-right:1px solid var(--line); padding:24px 16px; }
+  
+  h2 { font-size:15px; margin:0 0 10px; }
+    input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; margin-bottom:24px; }
+    aside button { display:block; width:100%; text-align:left; margin-bottom:2px; }
+  
+  main { padding:32px; }
+    h1 { margin-bottom:4px; font-size:24px; }
+  
+    #count { margin-bottom:24px; color:#6b6d85; }
+    #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; }
+  
+      .card { aspect-ratio:1; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:0; overflow:hidden; background:#fff; border:1px solid var(--line); transition:.15s; }
+        .card:hover { transform:translateY(-3px); box-shadow:0 10px 24px #1f214022; }
+          .card { position:relative; }
+  
+  .fav { position:absolute; top:12px; right:12px; font-size:20px; color:#d93a5b; }
+
+  hr { border:0; border-top:1px dashed #c9c6d8; margin:12px 0; }
+  
+  .overlay { z-index:1; position:absolute; inset:0; border-radius:inherit; background:#000a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; opacity:0; pointer-events:none; transition:opacity .15s; }
+    .overlay button { width:55%; font-size:17px; background:#ffffffeb; }
+      .overlay button.primary { background:var(--accent); }
+
+  .fav { z-index:2; background:#fff; border:1px solid var(--line); width:40px; height:40px; padding:0; opacity:0; }
+  
+  .card:hover .overlay, .card:focus-within .overlay { opacity:1; pointer-events:auto; }
+    .card:hover .fav, .card:focus-within .fav { opacity:1; }
+
+  .shape { width:100%; height:100%; object-fit:cover; }
+  
+  .card strong,
+  .card small { display:none; }
+      @media (max-width:700px) {
+        header { gap:8px; padding:0 16px; }
+        nav, header .ghost { display:none; }
+        .brand { margin-right:auto; }
+        .layout { display:block; }
+        aside { border-right:0; }
+        #cats { display:flex; overflow-x:auto; }
+        #cats hr { border-left:1px dashed #c9c6d8; margin:0 8px; }
+        aside #cats button { width:auto; white-space:nowrap; }
+        main { padding:20px 16px; }
+      }
+      aside #cats button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    aside #cats button:hover {
+      background: #ece9fc;
+      color: var(--accent);
+    }
+    aside #cats button.active {
+      background: #ece9fc;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+</style>
+</head>
+<body>
+<header>
+  <img src="https://i.postimg.cc/MX84HR4Z/Main-Logo.png" width="32" height="38" alt="DesignEvo Logo">
+  <div class="brand">DesignEvo</div>
+  <nav><button class="active">Templates</button><button>My Designs</button></nav>
+  <button class="ghost"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 1h8l4 4v12H2z M10 1v4h4"/></svg>New Blank Canvas</button>
+  <button class="primary">Sign up</button>
+</header>
+<div class="layout">
+  <aside>
+    <h2>Find a template</h2>
+    <input id="search" type="search" placeholder="Try “coffee” or “tech”" aria-label="Search templates">
+    <h2>Categories</h2>
+    <div id="cats"></div>
+  </aside>
+  <main>
+    <h1 id="title">Popular logos</h1>
+    <p id="count"></p>
+    <div id="grid"></div>
+  </main>
+</div>
+<script>
+  const items = [
+    ["Nature","logos/Screenshot%202026-12-08%20at%208.18.24%E2%80%AFAM.png"],
+    ["Health","logos/Screenshot%202026-12-08%20at%208.18.40%E2%80%AFAM.png"],
+    ["Travel","logos/Screenshot%202026-12-08%20at%208.18.49%E2%80%AFAM.png"],
+    ["Education","logos/Screenshot%202026-12-08%20at%208.18.57%E2%80%AFAM.png"],
+    ["Health","logos/Screenshot%202026-12-08%20at%208.19.04%E2%80%AFAM.png"],
+    ["Sports","logos/Screenshot%202026-12-08%20at%208.19.17%E2%80%AFAM.png"],
+    ["Fashion","logos/Screenshot%202026-12-08%20at%208.19.25%E2%80%AFAM.png"],
+    ["Business","logos/Screenshot%202026-12-08%20at%208.19.32%E2%80%AFAM.png"],
+    ["Nature","logos/Screenshot%202026-12-08%20at%208.19.41%E2%80%AFAM.png"],
+    ["Art","logos/Screenshot%202026-12-08%20at%208.19.51%E2%80%AFAM.png"],
+    ["Travel","logos/Screenshot%202026-12-08%20at%208.19.57%E2%80%AFAM.png"],
+    ["Health","logos/Screenshot%202026-12-08%20at%208.20.05%E2%80%AFAM.png"]
+  ];
+
+const $ = id => document.getElementById(id);
+let category = "Popular";
+const favorites = new Set();
+const animated = [
+  "logos/Screenshot%202026-12-08%20at%208.18.40%E2%80%AFAM.png",
+  "logos/Screenshot%202026-12-08%20at%208.18.57%E2%80%AFAM.png",
+  "logos/Screenshot%202026-12-08%20at%208.19.57%E2%80%AFAM.png",
+  "logos/Screenshot%202026-12-08%20at%208.20.05%E2%80%AFAM.png"
+];
+function render() {
+  const q = $("search").value.toLowerCase();
+  const shown = items.filter(([cat,image]) =>
+    (category === "Popular" ||
+     (category === "AI animation" && animated.includes(image)) ||
+     (category === "My favorites" && favorites.has(image)) ||
+     cat === category) && cat.toLowerCase().includes(q));
+  $("grid").innerHTML = shown.map(([cat,image]) =>
+    `<article class="card" tabindex="0"><div class="overlay"><button data-similar="${cat}">Similar</button><button class="primary">Customize</button></div><button class="fav" data-fav="${image}" aria-label="Favorite logo">${favorites.has(image) ? "♥" : "♡"}</button><img class="shape" src="${image}" alt="Logo"></article>`).join("");
+  $("title").textContent = category === "Popular" ? "Popular logos" : category + " logos";
+  $("count").textContent = shown.length + " results";
+}
+const top3 = [["Popular","★"],["AI animation","✦"],["My favorites","♥"]];
+const others = [
+  ["Food","🍔"],
+  ["Tech","💻"],
+  ["Nature","🌿"],
+  ["Travel","✈️"],
+  ["Education","🎓"],
+  ["Fashion","👗"],
+  ["Art","🎨"],
+  ["Sports","⚽"],
+  ["Business","💼"],
+  ["Health","🏥"]
+];
+[...top3, null, ...others].forEach(entry => {
+  if (!entry) { $("cats").append(document.createElement("hr")); return; }
+  const [c, icon] = entry;
+  const b = document.createElement("button");
+  b.textContent = icon ? icon + "  " + c : c;
+  b.dataset.category = c;
+  if (c === category) b.classList.add("active");
+  b.onclick = () => {
+    category = c;
+    $("cats").querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    b.classList.add("active");
+    render();
+  };
+  $("cats").append(b);
+});
+render();
+$("search").addEventListener("search", () => {
+  if (!$("search").value) category = "Popular";
+  render();
+});
+$("grid").addEventListener("click", e => {
+  if (!e.target.closest("button")) return;
+  const b = e.target.closest("button");
+  const image = b.dataset.fav;
+  if (image) {
+    if (favorites.has(image)) {
+      favorites.delete(image);
+      b.classList.remove("active");
+    } else {
+      favorites.add(image);
+      b.classList.add("active");
+    }
+    render();
+  }
+  const similar = b.dataset.similar;
+  if (similar) {
+    [...$("cats").querySelectorAll("button")].find(b => b.dataset.category === similar).click();
+  }
+});
+</script>
+</body>
+</html>
