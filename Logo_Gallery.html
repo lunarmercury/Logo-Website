@@ -170,7 +170,7 @@ function render() {
      (category === "My favorites" && favorites.has(image)) ||
      cat === category) && cat.toLowerCase().includes(q));
   $("grid").innerHTML = shown.map(([cat,image]) =>
-    `<article class="card" tabindex="0"><div class="overlay"><button data-similar="${cat}">Similar</button><button class="primary">Customize</button></div><button class="fav" data-fav="${image}" aria-label="Favorite logo">${favorites.has(image) ? "♥" : "♡"}</button><img class="shape" src="${image}" alt="Logo"></article>`).join("");
+    `<article class="card" tabindex="0"><div class="overlay"><button data-similar="${cat}">Similar</button><button class="primary">Customize</button></div><button class="fav" data-fav="${image}" aria-label="Favorite logo">${favorites.has(image) ? "♥" : "♡"}</button><img class="shape" src="${image}" alt="${cat} logo"></article>`).join("");
   $("title").textContent = category === "Popular" ? "Popular logos" : category + " logos";
   $("count").textContent = shown.length + " results";
 }
