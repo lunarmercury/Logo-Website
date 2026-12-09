@@ -176,16 +176,16 @@ function render() {
 }
 const top3 = [["Popular"],["AI Animation"],["My Favorites"]];
 const others = [
-  ["Food","🍔"],
-  ["Tech","💻"],
-  ["Nature","🌿"],
-  ["Travel","✈️"],
-  ["Education","🎓"],
-  ["Fashion","👗"],
-  ["Art","🎨"],
-  ["Sports","⚽"],
-  ["Business","💼"],
-  ["Health","🏥"]
+  ["Food"],
+  ["Tech"],
+  ["Nature"],
+  ["Travel"],
+  ["Education"],
+  ["Fashion"],
+  ["Art"],
+  ["Sports"],
+  ["Business"],
+  ["Health"]
 ];
 [...top3, null, ...others].forEach(entry => {
   if (!entry) { $("cats").append(document.createElement("hr")); return; }
