@@ -83,6 +83,8 @@
   
   .card:hover .overlay, .card:focus-within .overlay { opacity:1; pointer-events:auto; }
   .shape { width:100%; height:100%; object-fit:cover; }
+  .no-image-preview .shape { object-fit:contain; background:#fff; }
+  .no-image-preview .brand img { width:110px; }
   
   .card strong,
   .card small { display:none; }
@@ -117,7 +119,7 @@
 <body>
 <header>
   <a class="brand" href="index.html">
-    <img src="https://i.postimg.cc/MX84HR4Z/Main-Logo.png" width="32" height="38" alt="DesignEvo logo">
+    <img data-src="https://i.postimg.cc/MX84HR4Z/Main-Logo.png" width="32" height="38" alt="DesignEvo logo">
     <span>DesignEvo</span>
   </a>
   <nav><button class="active">Templates</button><button>My Designs</button></nav>
@@ -154,6 +156,10 @@
   ];
 
 const $ = id => document.getElementById(id);
+const showAltText = new URLSearchParams(window.location.search).get("noimages") === "1";
+document.body.classList.toggle("no-image-preview", showAltText);
+const brandLogo = document.querySelector(".brand img");
+brandLogo.src = showAltText ? "data:," : brandLogo.dataset.src;
 let category = "Popular";
 const favorites = new Set();
 const animated = [
@@ -170,7 +176,7 @@ function render() {
      (category === "My favorites" && favorites.has(image)) ||
      cat === category) && cat.toLowerCase().includes(q));
   $("grid").innerHTML = shown.map(([cat,image]) =>
-    `<article class="card" tabindex="0"><div class="overlay"><button data-similar="${cat}">Similar</button><button class="primary">Customize</button></div><button class="fav" data-fav="${image}" aria-label="Favorite logo">${favorites.has(image) ? "♥" : "♡"}</button><img class="shape" src="${image}" alt="${cat} logo"></article>`).join("");
+    `<article class="card" tabindex="0"><div class="overlay"><button data-similar="${cat}">Similar</button><button class="primary">Customize</button></div><button class="fav" data-fav="${image}" aria-label="Favorite logo">${favorites.has(image) ? "♥" : "♡"}</button><img class="shape" src="${showAltText ? "data:," : image}" alt="${cat} logo"></article>`).join("");
   $("title").textContent = category === "Popular" ? "Popular logos" : category + " logos";
   $("count").textContent = shown.length + " results";
 }
